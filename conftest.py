@@ -49,7 +49,7 @@ def pytest_addoption(parser):
              " Accepts a comma-separated list, for a lane that is one"
              " backend in general and a narrower one where they differ:"
              " the transient and filesystem stores share nio2 and part"
-             " company over versioning, and the azureblob lane with"
+             " company over encryption, and the azureblob lane with"
              " versioning on adds azureblob_versioning."
              " Omit to expect only the backend-independent failures.")
 
