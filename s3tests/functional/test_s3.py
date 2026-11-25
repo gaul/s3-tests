@@ -3658,10 +3658,9 @@ def test_object_raw_get_object_acl():
     assert error_code == 'AccessDenied'
 
 @pytest.mark.versioning
-# needs a versioned bucket, which the aws-s3-sdk, google-cloud-storage
-# and transient backends provide and the rest do not
+# needs a versioned bucket, which the aws-s3-sdk, google-cloud-storage,
+# filesystem and transient backends provide and the rest do not
 @pytest.mark.fails_on_s3proxy_azureblob
-@pytest.mark.fails_on_s3proxy_filesystem
 @pytest.mark.fails_on_s3proxy_swift
 # MiniStack, like S3 since 2023, creates buckets with ACLs disabled and
 # refuses the ACL this test sets
@@ -22828,7 +22827,6 @@ def test_delete_object_current_if_match():
 # delete, answering NotImplemented where these expect the precondition to
 # fail
 @pytest.mark.fails_on_s3proxy_azureblob
-@pytest.mark.fails_on_s3proxy_filesystem
 @pytest.mark.fails_on_s3proxy_gcs
 # MiniStack answers these as S3 does: NoSuchKey for a conditional delete
 # of what is already gone, where rgw succeeds, and NotImplemented for the
@@ -22927,7 +22925,6 @@ def test_delete_object_current_if_match_last_modified_time():
 # delete, answering NotImplemented where these expect the precondition to
 # fail
 @pytest.mark.fails_on_s3proxy_azureblob
-@pytest.mark.fails_on_s3proxy_filesystem
 @pytest.mark.fails_on_s3proxy_gcs
 # MiniStack answers these as S3 does: NoSuchKey for a conditional delete
 # of what is already gone, where rgw succeeds, and NotImplemented for the
@@ -23019,7 +23016,6 @@ def test_delete_object_current_if_match_size():
 # delete, answering NotImplemented where these expect the precondition to
 # fail
 @pytest.mark.fails_on_s3proxy_azureblob
-@pytest.mark.fails_on_s3proxy_filesystem
 @pytest.mark.fails_on_s3proxy_gcs
 # MiniStack answers these as S3 does: NoSuchKey for a conditional delete
 # of what is already gone, where rgw succeeds, and NotImplemented for the
@@ -23103,10 +23099,9 @@ def test_delete_objects_current_if_match():
     response = client.delete_objects(Bucket=bucket, Delete={'Objects': [{'Key': key, 'ETag': 'badetag'}]})
     assert 'PreconditionFailed' == response['Errors'][0]['Code']
 
-# the transient store versions and answers these per key; the rest
+# the nio2 stores version and answer these per key; the rest
 # either cannot version the bucket or refuse a conditional delete
 @pytest.mark.fails_on_s3proxy_azureblob
-@pytest.mark.fails_on_s3proxy_filesystem
 @pytest.mark.fails_on_s3proxy_gcs
 # MiniStack refuses a condition naming a version, as S3 does outside
 # directory buckets, and since s3proxy sends these one key at a time the
@@ -23193,10 +23188,9 @@ def test_delete_objects_current_if_match_last_modified_time():
     response = client.delete_objects(Bucket=bucket, Delete={'Objects': [{'Key': key, 'LastModifiedTime': badmtime}]})
     assert 'PreconditionFailed' == response['Errors'][0]['Code']
 
-# the transient store versions and answers these per key; the rest
+# the nio2 stores version and answer these per key; the rest
 # either cannot version the bucket or refuse a conditional delete
 @pytest.mark.fails_on_s3proxy_azureblob
-@pytest.mark.fails_on_s3proxy_filesystem
 @pytest.mark.fails_on_s3proxy_gcs
 # MiniStack refuses the size and last-modified-time conditions, as S3
 # does outside directory buckets, and since s3proxy sends these one key
@@ -23286,10 +23280,9 @@ def test_delete_objects_current_if_match_size():
     response = client.delete_objects(Bucket=bucket, Delete={'Objects': [{'Key': key, 'Size': badsize}]})
     assert 'PreconditionFailed' == response['Errors'][0]['Code']
 
-# the transient store versions and answers these per key; the rest
+# the nio2 stores version and answer these per key; the rest
 # either cannot version the bucket or refuse a conditional delete
 @pytest.mark.fails_on_s3proxy_azureblob
-@pytest.mark.fails_on_s3proxy_filesystem
 @pytest.mark.fails_on_s3proxy_gcs
 # MiniStack refuses the size and last-modified-time conditions, as S3
 # does outside directory buckets, and since s3proxy sends these one key
