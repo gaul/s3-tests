@@ -6971,8 +6971,6 @@ def test_multipart_copy_multiple_sizes():
     client.complete_multipart_upload(Bucket=dest_bucket_name, Key=dest_key, UploadId=upload_id, MultipartUpload={'Parts': parts})
     _check_key_content(src_key, src_bucket_name, dest_key, dest_bucket_name)
 
-@pytest.mark.fails_on_s3proxy_azureblob
-@pytest.mark.fails_on_s3proxy_gcs
 @pytest.mark.multipart
 def test_multipart_upload_size_too_small():
     bucket_name = get_new_bucket()
