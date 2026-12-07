@@ -7481,7 +7481,11 @@ def _simple_http_req_100_cont(host, port, is_secure, method, resource):
 
     return l[1]
 
-@pytest.mark.fails_on_s3proxy
+# The second half needs a public-read-write bucket, which Azure and Swift
+# cannot express and MiniStack, with ACLs disabled, refuses
+@pytest.mark.fails_on_s3proxy_azureblob
+@pytest.mark.fails_on_s3proxy_swift
+@pytest.mark.fails_on_s3proxy_ministack
 def test_100_continue():
     bucket_name = get_new_bucket_name()
     client = get_client()
